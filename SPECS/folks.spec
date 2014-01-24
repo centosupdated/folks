@@ -5,13 +5,15 @@
 Name:           folks
 Epoch:          1
 Version:        0.9.2
-Release:        4%{?dist}
+Release:        7%{?dist}
 Summary:        GObject contact aggregation library
 
 Group:          System Environment/Libraries
 License:        LGPLv2+
 URL:            http://telepathy.freedesktop.org/wiki/Folks
 Source0:        http://ftp.gnome.org/pub/GNOME/sources/%{name}/0.9/%{name}-%{version}.tar.xz
+
+Patch0:         folks-translations.patch
 
 BuildRequires:  telepathy-glib-devel >= %{tp_glib_ver}
 BuildRequires:  telepathy-glib-vala
@@ -62,6 +64,7 @@ developing applications that use %{name}.
 %prep
 %setup -q
 
+%patch0 -p2 -b .translations
 
 %build
 %configure --disable-static --enable-eds-backend --enable-vala --enable-inspect-tool --disable-libsocialweb-backend --disable-zeitgeist
@@ -109,6 +112,16 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas &> /dev/null || :
 
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 1:0.9.2-7
+- Mass rebuild 2014-01-24
+
+* Wed Jan 22 2014 Alexander Larsson <alexl@redhat.com> - 1:0.9.2-6
+- Add translations
+  Resolves: rhbz#1030332
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1:0.9.2-5
+- Mass rebuild 2013-12-27
+
 * Tue Jul  2 2013 Alexander Larsson <alexl@redhat.com> - 1:0.9.2-4
 - Update source url
 - Remove zeitgeist dependency (this is not in RHEL7)
